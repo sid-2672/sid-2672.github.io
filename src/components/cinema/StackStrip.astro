@@ -1,0 +1,16 @@
+---
+import StackLoop from '../../islands/StackLoop';
+---
+<section id="stack-loop" class="cine stack-strip" data-chapter="metrics" aria-labelledby="stack-loop-h">
+  <div class="stack-strip-head">
+    <h2 class="kicker" id="stack-loop-h">The stack behind those numbers</h2>
+    <p class="stack-strip-note">Hover to read · drag to fling · click to see where each was used</p>
+  </div>
+  <StackLoop client:visible />
+</section>
+
+<style>
+  .stack-strip { padding: clamp(56px, 9vw, 96px) 0 clamp(64px, 10vw, 112px); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .stack-strip-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 0 clamp(24px, 5vw, 64px); margin-bottom: clamp(28px, 4vw, 44px); }
+  .stack-strip-note { font-size: 12px; color: rgba(255,255,255,0.35); }
+</style>

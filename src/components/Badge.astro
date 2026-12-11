@@ -1,0 +1,7 @@
+---
+/** Honesty labels. LIVE = real computation now; SIMULATION = adjustable model of an approach; ILLUSTRATIVE = diagram. */
+interface Props { kind: 'live' | 'sim' | 'ill' | 'demo'; text?: string }
+const { kind, text } = Astro.props;
+const label = text ?? { live: 'Live', sim: 'Simulation', ill: 'Illustrative', demo: 'Demo mode' }[kind];
+---
+<span class={`badge ${kind}`}>{label}</span>

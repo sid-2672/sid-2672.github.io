@@ -1,0 +1,11 @@
+---
+import { chapters, type ChapterId } from '../data/site';
+interface Props { id: ChapterId; title: string; headingId?: string }
+const { id, title, headingId = `${id}-h` } = Astro.props;
+const ch = chapters.find((c) => c.id === id)!;
+---
+<div class="ch-head reveal">
+  <span class="ch-num" aria-hidden="true">{ch.num}</span>
+  <div class="ch-stage"><span class="sr-only">Chapter </span>{ch.num} · {ch.name}</div>
+  <h2 class="ch-title" id={headingId} set:html={title} />
+</div>

@@ -1,0 +1,24 @@
+name = "sid-portfolio-ask"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Workers AI (free tier: 10,000 neurons/day; the site falls back to keyword mode if exhausted)
+[ai]
+binding = "AI"
+
+[vars]
+ALLOWED_ORIGINS = "https://sid-2672.github.io,http://localhost:4321"
+# Llama 3.1/3.2 8B/3B on Workers AI were deprecated 2026-11-20; Llama 4 Scout is current (checked 2026-12-11).
+LLM_MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct"
+EMBED_MODEL = "@cf/baai/bge-base-en-v1.5"
+RERANK_MODEL = "@cf/baai/bge-reranker-base"
+MIN_RERANK = "0.05"
+
+# ~10 questions per minute per IP (approximate, per Cloudflare location)
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60

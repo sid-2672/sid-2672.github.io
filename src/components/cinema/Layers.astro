@@ -1,0 +1,22 @@
+---
+/** Describes the live system this page actually runs (api/src/pipeline.ts) — not a hypothetical. */
+const layers = [
+  { k: 'Layer 1', v: 'Retrieve', d: 'BM25 + bge-base embeddings, fused by reciprocal rank' },
+  { k: 'Layer 2', v: 'Rerank', d: 'bge-reranker-base orders the evidence' },
+  { k: 'Layer 3', v: 'Ground', d: 'Llama 4 Scout writes only from cited passages; numbers are checked' },
+];
+---
+<section id="layers" class="cine layers" data-chapter="layers" aria-labelledby="layers-h">
+  <div class="layers-inner">
+    <div class="reveal">
+      <p class="kicker">How this page answers you</p>
+      <h2 class="layers-h" id="layers-h">Three layers.<br />Zero guessing.</h2>
+      <p class="layers-p">The assistant above isn't a chatbot wrapper. Questions it can't ground are refused before a model is ever called, and every number in an answer is verified against its sources before you see it.</p>
+    </div>
+    <ol class="layer-cards reveal" style="transition-delay:.4s">
+      {layers.map((l) => (
+        <li><span class="lk">{l.k}</span><span class="lv">{l.v}</span><span class="ld">{l.d}</span></li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="404 — request dropped · Siddharth Prabhu">
+  <section id="boot" class="chapter" data-chapter="boot" aria-labelledby="nf-h">
+    <div class="inner">
+      <div class="bootlog"><div><span class="ok">›</span> GET <span class="v" id="nf-path"></span></div><div>✗ 404 ......................... <span class="v">no route</span></div></div>
+      <h1 class="hero-name" id="nf-h"><span>Request</span><span>dropped.</span></h1>
+      <p class="hero-tag">That page isn't in the pipeline. The rest of the site is.</p>
+      <a class="btn solid" href="/">Back to 00 · Boot →</a>
+    </div>
+  </section>
+  <script>document.getElementById('nf-path')!.textContent = location.pathname;</script>
+</Base>
