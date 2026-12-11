@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import { person } from '../data/site';
+
+interface Props { title?: string; description?: string }
+const { title = `${person.name} — AI Engineer`, description = person.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL('/hero/poster.jpg', Astro.site).toString()} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script is:inline>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Instrument+Serif:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" />
+  <link rel="preload" as="image" href="/hero/poster.jpg" fetchpriority="high" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <Nav />
+
+  <main id="main">
+    <slot />
+  </main>
+
+
+  <dialog class="egg" id="egg" aria-label="Easter egg">
+    <div>
+      <div class="egg-msg">you found me 👾</div>
+      <div class="egg-sub">↑↑↓↓←→←→BA — AI engineer detected</div>
+      <button type="button" data-close>close this magic</button>
+    </div>
+  </dialog>
+
+  <script>
+    import { initChrome } from '../lib/chrome';
+    initChrome();
+  </script>
+</body>
+</html>

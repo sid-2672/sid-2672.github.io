@@ -1,0 +1,157 @@
+%=====================================================================
+%  Siddharth Prabhu — Résumé
+%  Overleaf: Upload Project → Compiler: pdfLaTeX
+%  Single column, selectable text, standard section headings (ATS-safe).
+%=====================================================================
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=0.6in,right=0.6in,top=0.5in,bottom=0.5in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{charter}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\definecolor{rule}{HTML}{888888}
+\definecolor{dim}{HTML}{555555}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\raggedright
+\titleformat{\section}{\bfseries\large}{}{0pt}{}[\vspace{-7pt}{\color{rule}\rule{\linewidth}{0.4pt}}]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\setlist[itemize]{leftmargin=1.1em, itemsep=1pt, parsep=0pt, topsep=2pt, label=\textbullet}
+
+\newcommand{\entry}[4]{% {Organisation}{Dates}{Title}{Location}
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    \textbf{#1} & #2\\
+    \textit{#3} & {\color{dim}\small #4}\\
+  \end{tabularx}\vspace{-2pt}}
+\newcommand{\proj}[3]{% {Name}{Technologies}{Link}
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    \textbf{#1} \,|\, \textit{\small #2} & {\small #3}\\
+  \end{tabularx}\vspace{-2pt}}
+
+\begin{document}
+
+%----------------------------------------------------------- HEADER
+\begin{center}
+  {\LARGE\bfseries Siddharth Prabhu}\\[3pt]
+  {AI Engineer \;|\; Computer Vision \;|\; Retrieval-Augmented Generation \;|\; Edge AI}\\[4pt]
+  {\small Bengaluru, India \;|\; +91-8618839179 \;|\;
+  \href{mailto:siddharthprabhu22@gmail.com}{siddharthprabhu22@gmail.com} \;|\;
+  \href{https://sid-2672.github.io}{sid-2672.github.io}\\[1pt]
+  \href{https://github.com/sid-2672}{github.com/sid-2672} \;|\;
+  \href{https://www.linkedin.com/in/siddharth-prabhu-/}{linkedin.com/in/siddharth-prabhu-} \;|\;
+  \href{https://algorithm-alchemist.medium.com}{algorithm-alchemist.medium.com}}
+\end{center}
+\vspace{-8pt}
+
+%----------------------------------------------------------- SUMMARY
+\section{Professional Summary}
+AI Engineer with experience designing and deploying production machine learning systems across computer
+vision, retrieval-augmented generation and document intelligence. Currently building the computer vision
+system for an automated apparel defect-inspection machine at Octo Labs. Previously delivered a RAG platform
+over 10,000+ documents at sub-250\,ms p95 latency and an edge video-analytics pipeline with 40\% lower
+inference latency at nhance.ai. Published at IEEE ESCI 2024.
+
+%----------------------------------------------------------- EXPERIENCE
+\section{Professional Experience}
+\entry{Octo Labs}{2026 -- Present}{AI Engineer}{Bengaluru, India}
+\begin{itemize}
+  \item Building the computer vision system, the ``brain'' of ZenoVision, an automated inspection machine
+        for the apparel industry that detects garment defects such as puckering, stains and uncut threads.
+\end{itemize}
+
+\vspace{3pt}
+\entry{nhance.ai}{2024 -- 2026}{Trainee - Data Science Engineer}{Bengaluru, India}
+\begin{itemize}
+  \item Developed and deployed a retrieval-augmented generation (RAG) assistant over 10,000+ technical
+        documents using Milvus hybrid (dense and sparse) retrieval, maintaining p95 query latency below 250\,ms.
+  \item Engineered an edge video-analytics pipeline processing 5 concurrent RTSP streams at 30 FPS using
+        YOLOv11 detection and BoT-SORT multi-object tracking.
+  \item Reduced per-frame inference latency by 40\% (150\,ms to 90\,ms) on CPU-class edge hardware through
+        OpenVINO model conversion and graph optimisation.
+  \item Architected an end-to-end MERN configurator automating the generation of SOW, BOQ, BRD and proposal
+        documents, reducing turnaround time by over 90\%.
+  \item Designed multimodal document-intelligence workflows using Google Gemini for summarisation, question
+        answering and structured data extraction from native PDFs and scanned documents.
+  \item Trained and supervised two interns in edge video analytics and RAG development.
+\end{itemize}
+
+\vspace{3pt}
+\entry{M.Tech Solutions}{Aug 2024 -- Sept 2024}{Information Security Intern}{Bengaluru, India}
+\begin{itemize}
+  \item Automated threat analysis across 40+ security datasets using Python, improving assessment
+        turnaround by 25\%.
+  \item Strengthened access-control infrastructure through the implementation of role-based access control (RBAC).
+\end{itemize}
+
+%----------------------------------------------------------- PROJECTS
+\section{Key Projects}
+\proj{Real-Time Voice Assistant (Jarvis)}{Python, asyncio, Deepgram, Groq}{\href{https://github.com/sid-2672/Voice-agent}{GitHub}}
+\begin{itemize}
+  \item Designed a streaming speech-to-speech pipeline in which each response runs as a cancellable
+        asynchronous task, enabling immediate interruption (barge-in) that terminates in-flight LLM and
+        text-to-speech requests; validated by a suite of 36 automated tests.
+\end{itemize}
+
+\proj{Self-Healing Video Analytics Pipeline}{YOLO, BoT-SORT, OpenCV, Python}{\href{https://github.com/sid-2672/Video-analytics-pipeline}{GitHub}}
+\begin{itemize}
+  \item Built a fault-tolerant people-counting system in which a supervisor process monitors and restarts
+        failed detection and tracking workers, with directional counts derived from line-crossing logic
+        and a live dashboard reporting CPU, memory and throughput.
+\end{itemize}
+
+\proj{Multimodal Document Question Answering}{FastAPI, Milvus, Tesseract, Gemini, Docker}{\href{https://github.com/sid-2672/Multimodal-document-processing-system}{GitHub}}
+\begin{itemize}
+  \item Developed a containerised document QA service with modality-specific ingestion (PDF text extraction,
+        spreadsheet parsing and OCR for scanned images) exposed through REST endpoints.
+\end{itemize}
+
+\proj{Financial Data Analysis Agent}{LangChain, Gemini, pandas, Streamlit}{\href{https://github.com/sid-2672/financial-chatbot}{GitHub}}
+\begin{itemize}
+  \item Built an LLM agent that generates and executes pandas code against portfolio holdings and trade data
+        to produce verifiable numerical answers, with explicit refusal of out-of-scope queries.
+\end{itemize}
+
+%----------------------------------------------------------- PUBLICATION
+\section{Publication}
+S. Prabhu, et al., ``Image Processing Based Traffic Surveillance,'' \textit{2024 International Conference on
+Emerging Smart Computing and Informatics (ESCI)}, IEEE, 2024.
+\href{https://ieeexplore.ieee.org/document/10561319}{IEEE Xplore: 10561319}.
+\begin{itemize}
+  \item Developed a convolutional neural network for multi-violation detection (helmet non-compliance,
+        triple riding and mobile-phone use) with licence-plate extraction, trained on an original dataset of
+        5,000+ annotated frames and achieving a 92\% F1-score.
+\end{itemize}
+
+%----------------------------------------------------------- SKILLS
+\section{Technical Skills}
+\begin{tabularx}{\linewidth}{@{}l@{\hspace{1em}}X@{}}
+  \textbf{Languages} & Python, C++, JavaScript, SQL, Bash \\
+  \textbf{Computer Vision} & YOLOv8/v11, BoT-SORT, OpenCV, OpenVINO, PyTorch, TensorFlow, CNNs \\
+  \textbf{LLMs \& Retrieval} & RAG, LangChain, Milvus, FAISS, Google Gemini, OpenAI, Llama, Prompt Engineering \\
+  \textbf{Machine Learning} & scikit-learn, Hugging Face Transformers, LSTM/RNN \\
+  \textbf{Backend \& DevOps} & FastAPI, asyncio, WebSockets, REST APIs, Node.js, React, MongoDB, Docker, Git, CI/CD, Linux \\
+\end{tabularx}
+
+%----------------------------------------------------------- EDUCATION
+\section{Education}
+\entry{Siddaganga Institute of Technology}{2020 -- 2024}{Bachelor of Engineering, Electronics and Communication Engineering}{Tumakuru, Karnataka}
+
+%----------------------------------------------------------- ADDITIONAL
+\section{Leadership \& Activities}
+\begin{itemize}
+  \item Sergeant, National Cadet Corps (NCC): led team coordination and discipline-focused cadet programmes.
+  \item Technical author at \href{https://algorithm-alchemist.medium.com}{algorithm-alchemist.medium.com},
+        writing on retrieval-augmented generation, vector databases and MLOps.
+\end{itemize}
+
+\end{document}

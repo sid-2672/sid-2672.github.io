@@ -1,0 +1,197 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ChapterHead from '../components/ChapterHead.astro';
+import Dossier from '../components/Dossier.astro';
+import AgentTrace from '../components/AgentTrace.astro';
+import Atlas from '../components/Atlas.astro';
+import Hero from '../components/cinema/Hero.astro';
+import Manifesto from '../components/cinema/Manifesto.astro';
+import Metrics from '../components/cinema/Metrics.astro';
+import Disciplines from '../components/cinema/Disciplines.astro';
+import Layers from '../components/cinema/Layers.astro';
+import Footer from '../components/cinema/Footer.astro';
+import StackStrip from '../components/cinema/StackStrip.astro';
+import Assistant from '../islands/Assistant';
+import VoiceSim from '../islands/VoiceSim';
+import VisionLab from '../islands/VisionLab';
+import {
+  about, chapterIntros, research, publication, stack, writing, now,
+} from '../data/site';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.num.localeCompare(b.data.num));
+const jobs = (await getCollection('experience')).sort((a, b) => a.data.sort - b.data.sort);
+const inChapter = (c: string) => projects.filter((p) => p.data.chapter === c);
+
+---
+<Base>
+  <Hero />
+  <Manifesto />
+  <Metrics />
+  <StackStrip />
+
+  <!-- 01 · ABOUT -->
+  <section id="about" class="chapter" data-chapter="about" aria-labelledby="about-h">
+    <div class="inner">
+      <ChapterHead id="about" title={about.heading} />
+      <div class="about-grid">
+        <div class="reveal">
+          {about.paragraphs.map((p) => <p class="about-p" set:html={p} />)}
+        </div>
+        <div class="facts reveal">
+          {about.facts.map((f) => <div class="fact"><div class="fact-t">{f.title}</div><div class="fact-d">{f.desc}</div></div>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Disciplines />
+
+  <!-- 02 · RETRIEVE -->
+  <section id="retrieve" class="chapter" data-chapter="retrieve" aria-labelledby="retrieve-h">
+    <div class="inner">
+      <ChapterHead id="retrieve" title={chapterIntros.retrieve.title} />
+      <p class="lede reveal">{chapterIntros.retrieve.lede}</p>
+      <div class="ask-split">
+        <div class="lab reveal" id="assistant" aria-labelledby="assistant-h">
+          <Assistant client:visible />
+        </div>
+        <div class="atlas-wrap reveal"><Atlas /></div>
+      </div>
+      <div class="dossiers">{inChapter('retrieve').map((p) => <Dossier project={p} />)}</div>
+    </div>
+  </section>
+
+  <!-- 03 · PERCEIVE -->
+  <section id="perceive" class="chapter" data-chapter="perceive" aria-labelledby="perceive-h">
+    <div class="inner">
+      <ChapterHead id="perceive" title={chapterIntros.perceive.title} />
+      <p class="lede reveal">{chapterIntros.perceive.lede}</p>
+      <div class="lab reveal" id="vision-lab" aria-labelledby="vision-h">
+        <VisionLab client:visible />
+      </div>
+      <div class="dossiers">{inChapter('perceive').map((p) => <Dossier project={p} />)}</div>
+    </div>
+  </section>
+
+  <!-- 04 · REASON -->
+  <section id="reason" class="chapter" data-chapter="reason" aria-labelledby="reason-h">
+    <div class="inner">
+      <ChapterHead id="reason" title={chapterIntros.reason.title} />
+      <p class="lede reveal">{chapterIntros.reason.lede}</p>
+      <AgentTrace />
+      <div class="dossiers">{inChapter('reason').map((p) => <Dossier project={p} />)}</div>
+    </div>
+  </section>
+
+  <!-- 05 · SPEAK -->
+  <section id="speak" class="chapter" data-chapter="speak" aria-labelledby="speak-h">
+    <div class="inner">
+      <ChapterHead id="speak" title={chapterIntros.speak.title} />
+      <p class="lede reveal">{chapterIntros.speak.lede}</p>
+      <div class="lab reveal">
+        <VoiceSim client:visible />
+      </div>
+      <div class="dossiers">{inChapter('speak').map((p) => <Dossier project={p} />)}</div>
+    </div>
+  </section>
+
+  <Layers />
+
+  <!-- 06 · SHIP -->
+  <section id="ship" class="chapter" data-chapter="ship" aria-labelledby="ship-h">
+    <div class="inner">
+      <ChapterHead id="ship" title="Where I've<br>shipped things." />
+      <div class="timeline">
+        {jobs.map((j) => (
+          <article class="job reveal" id={`job-${j.id}`} data-source={j.id} data-source-name={j.data.company}>
+            <div>
+              <div class="job-date">{j.data.dates}</div>
+              <div class="job-co">{j.data.company}</div>
+              <div class="job-loc">{j.data.location}</div>
+            </div>
+            <div>
+              <h3 class="job-role">{j.data.role}</h3>
+              <ul>{j.data.bullets.map((b) => <li set:html={b} />)}</ul>
+              {j.data.tags.length > 0 && <div class="tags">{j.data.tags.map((t) => <span class="tag">{t}</span>)}</div>}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="stack reveal" aria-describedby="stack-note">
+        {stack.map((g) => (
+          <div class="stack-col">
+            <h3 set:html={g.group} />
+            <ul>
+              {g.items.map((it) => (
+                <li>
+                  <button class="stack-item" type="button" data-name={it.name} data-where={it.where.join(',')} data-count={it.where.length}
+                    aria-pressed="false" disabled={it.where.length === 0}>
+                    <span>{it.name}</span><span class="n">{it.where.length ? `×${it.where.length}` : ''}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="stack-note" id="stack-note" aria-live="polite">Click a tool to highlight where it was actually used on this page. Tools without a count are on the résumé but not tied to a specific project here.</p>
+    </div>
+  </section>
+
+  <!-- 07 · QUESTIONS -->
+  <section id="questions" class="chapter" data-chapter="questions" aria-labelledby="questions-h">
+    <div class="inner">
+      <ChapterHead id="questions" title="Where the engineering<br>turns into a <em>question.</em>" />
+      <div class="q-grid">
+        <div class="q-intro reveal">
+          {research.intro.map((p) => <p>{p}</p>)}
+          <span class="label">Areas I keep returning to</span>
+          <div class="areas">{research.areas.map((a) => <span class="tag" set:html={a} />)}</div>
+        </div>
+        <ol class="questions reveal" aria-label="Questions I'm exploring">
+          {research.questions.map((q, i) => (
+            <li id={`rq-${i + 1}`}>
+              <span class="qt" set:html={q} />
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <article class="pub reveal" id="publication" data-source="ieee" data-source-name="IEEE ESCI 2024 paper" aria-labelledby="pub-h">
+        <div class="pub-venue">Publication · {publication.venue}</div>
+        <h3 id="pub-h">{publication.title}</h3>
+        <p class="pub-authors">{publication.authors}{publication.authorsNote && <span style="opacity:.75"> {publication.authorsNote}</span>}</p>
+        <dl>{publication.body.map((b) => (<><dt>{b.label}</dt><dd>{b.text}</dd></>))}</dl>
+        <div class="pub-links">
+          <a href={publication.url} target="_blank" rel="noopener">{publication.urlLabel} ↗</a>
+          <button class="ask-about" type="button" data-ask="Explain his IEEE traffic surveillance paper: dataset, method and result.">Ask the index about this →</button>
+        </div>
+        {publication.note && <p class="pub-note">{publication.note}</p>}
+      </article>
+    </div>
+  </section>
+
+  <!-- 08 · LOGS -->
+  <section id="logs" class="chapter" data-chapter="logs" aria-labelledby="logs-h">
+    <div class="inner">
+      <ChapterHead id="logs" title="Thoughts on AI,<br>loud and <em>honest.</em>" />
+      <div class="writing reveal">
+        {writing.map((w) => (
+          <a class="post" href={w.url} target="_blank" rel="noopener">
+            <div class="post-date">{w.date}</div>
+            <div class="post-t">{w.title}</div>
+            <div class="post-x">{w.excerpt}</div>
+          </a>
+        ))}
+      </div>
+      <p class="more"><a href="https://algorithm-alchemist.medium.com/" target="_blank" rel="noopener">Read all articles on Medium ↗</a></p>
+      <div class="now" id="now" aria-label="What's actually on my desk">
+        {now.map((n) => <div class="reveal"><span class="label">{n.label}</span><p>{n.text}</p>{n.meta && <small>{n.meta}</small>}</div>)}
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Base>

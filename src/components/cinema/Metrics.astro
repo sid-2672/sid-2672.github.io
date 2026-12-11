@@ -1,0 +1,18 @@
+---
+import { stats } from '../../data/site';
+---
+<section id="metrics" class="cine metrics" data-chapter="metrics" aria-labelledby="metrics-h">
+  <canvas class="field" data-field="grid" aria-hidden="true"></canvas>
+  <div class="metrics-inner">
+    <h2 class="kicker reveal" id="metrics-h">Measured in production</h2>
+    <ul class="metrics-grid">
+      {stats.map((s, i) => (
+        <li class="reveal" style={`transition-delay:${i * 0.15}s`}>
+          <span class="metric-v">{s.value}<small>{s.unit}</small></span>
+          <span class="metric-l">{s.label}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="metrics-src reveal">nhance.ai, 2024 — 2026 · figures as stated on the résumé · this page, measured in your browser: <span id="perf">—</span></p>
+  </div>
+</section>

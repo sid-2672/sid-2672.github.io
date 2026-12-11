@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const d = project.data;
+const depthId = `depth-${project.id}`;
+---
+<article
+  class="dossier reveal"
+  id={`p-${project.id}`}
+  data-chapter={d.chapter}
+  data-source={project.id}
+  data-source-name={d.title}
+  aria-labelledby={`${project.id}-t`}
+>
+  <div class="dossier-top">
+    <span class="dossier-num">PROJECT {d.num}</span>
+  </div>
+  <h3 id={`${project.id}-t`}><a href={d.repo} target="_blank" rel="noopener">{d.title}</a></h3>
+  <p>{d.summary}</p>
+  <div class="dossier-foot">
+    <div class="tags">{d.tags.map((t) => <span class="tag">{t}</span>)}</div>
+    <a class="repo-link" href={d.repo} target="_blank" rel="noopener" aria-label={`${d.title} repository on GitHub`}>repo ↗</a>
+  </div>
+  <button class="depth-toggle" type="button" aria-expanded="false" aria-controls={depthId}>
+    Technical depth <span class="chev" aria-hidden="true">⌄</span>
+  </button>
+  <dl class="depth" id={depthId}>
+    {d.depth.map((item) => (<><dt>{item.label}</dt><dd set:html={item.text} /></>))}
+  </dl>
+  <button class="ask-about" type="button" data-ask={`What was the main engineering challenge in ${d.title}, and how was it solved?`}>
+    Ask the index about this →
+  </button>
+</article>

@@ -1,0 +1,31 @@
+{
+  "name": "sid-2672-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "eval": "node tests/retrieval.eval.ts",
+    "test": "npm run build && node tests/vision.unit.ts && node tests/retrieval.eval.ts && node scripts/embed-kb.mjs --no-embed && node api/test/pipeline.test.ts",
+    "predev": "node scripts/copy-ort.mjs",
+    "prebuild": "node scripts/copy-ort.mjs",
+    "api:dev": "node --env-file-if-exists=.env scripts/embed-kb.mjs && cd api && node --env-file-if-exists=../.env ../node_modules/wrangler/bin/wrangler.js dev --remote",
+    "api:deploy": "node --env-file-if-exists=.env scripts/embed-kb.mjs && cd api && node --env-file-if-exists=../.env ../node_modules/wrangler/bin/wrangler.js deploy"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.10",
+    "astro": "^7.5.0",
+    "gsap": "^3.15.1",
+    "ogl": "^1.0.11",
+    "onnxruntime-web": "^1.31.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "simple-icons": "^16.40.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261209.1",
+    "wrangler": "^4.173.1"
+  }
+}

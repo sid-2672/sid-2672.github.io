@@ -1,0 +1,40 @@
+---
+const legend = [
+  ['--sky', 'Retrieve'], ['--orange', 'Perceive'], ['--pink', 'Reason'], ['--lime', 'Speak · Questions'], ['--ink', 'Ship'], ['--muted', 'About · Logs'],
+];
+---
+<figure class="atlas" data-atlas aria-labelledby="atlas-cap">
+  <div class="atlas-stage">
+    <canvas role="img" aria-label="Map of the passages on this site, clustered by shared vocabulary."></canvas>
+    <div class="atlas-tip" hidden aria-hidden="true"><div class="label"></div><strong></strong><p></p></div>
+  </div>
+  <figcaption id="atlas-cap">
+    <div class="atlas-legend" aria-hidden="true">
+      {legend.map(([v, name]) => <span><i style={`background:var(${v})`}></i>{name}</span>)}
+    </div>
+    <p class="whatis">
+      <b>Real data:</b> <span data-atlas-summary>every passage on this page</span>, placed by how much vocabulary they share (TF-IDF similarity, laid out at build time); lines join nearest neighbours. Hover to read, click to jump — then ask a question and watch what gets retrieved.
+    </p>
+  </figcaption>
+</figure>
+
+<style>
+  .atlas { height: 100%; display: flex; flex-direction: column; }
+  .atlas-stage { position: relative; flex: 1; min-height: 280px; }
+  .atlas-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .atlas-tip { position: absolute; z-index: 2; width: 256px; pointer-events: none; background: var(--surface-2); border: 1px solid var(--border-strong); padding: 10px 12px; font-size: 12.5px; line-height: 1.5; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+  .atlas-tip strong { display: block; margin: 4px 0; font-size: 13px; }
+  .atlas-tip p { color: var(--text-2); }
+  :global(.atlas-err) { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font: 12px var(--font-mono); color: var(--muted); padding: 24px; }
+  .atlas-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 10px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .atlas-legend i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+</style>
+
+<script>
+  import { mountAtlas } from '../lib/atlas';
+  const el = document.querySelector<HTMLElement>('[data-atlas]');
+  if (el) {
+    const go = () => mountAtlas(el);
+    'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 200);
+  }
+</script>

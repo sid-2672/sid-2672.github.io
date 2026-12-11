@@ -1,0 +1,117 @@
+---
+import Badge from './Badge.astro';
+
+/**
+ * Step-through diagrams of two documented agent architectures.
+ * ILLUSTRATIVE: every step paraphrases the project write-ups; no outputs are fabricated.
+ */
+const traces = [
+  {
+    id: 'fin',
+    tab: 'Financial Chatbot',
+    nodes: ['Question', 'Scope check', 'Write pandas code', 'Execute', 'Answer'],
+    steps: [
+      'A question about the portfolio arrives — e.g. a total, a filter, an aggregate over trades.',
+      'Guardrail: out-of-scope questions are refused rather than answered generically, keeping the agent scoped to what it can actually verify.',
+      'Instead of computing in its head, the agent (LangChain + Gemini 2.5 Flash) writes real filter/aggregate code against the Holdings and Trades dataframes, which it is given as tools.',
+      'The code is executed. The number comes from the data, not from the model’s arithmetic.',
+      'The answer is grounded in the execution result — so a wrong answer traces back to bad data, not a hallucinated one.',
+    ],
+  },
+  {
+    id: 'agents',
+    tab: 'Autonomous Analytics Agent',
+    nodes: ['Cleaner', 'EDA', 'Model', 'Visualizer', 'Insight'],
+    steps: [
+      'Cleaner — imputes missing values, removes duplicates and scores data quality. Everything runs locally on pandas/scikit-learn: no API keys, no data leaving the machine.',
+      'EDA — statistical summaries, correlation analysis, distribution and outlier detection.',
+      'Model — auto-detects a target, picks classification or regression, trains a Random Forest and ranks feature importance.',
+      'Visualizer — correlation heatmaps, distributions, box plots, missing-value maps.',
+      'Insight — executive summary, key findings, recommendations, risks and opportunities. Today these are deterministic steps; an Ollama LLM layer, planner and memory are on the roadmap, not built.',
+    ],
+  },
+];
+---
+<div class="lab reveal agent-trace">
+  <div class="lab-head">
+    <div class="lab-title">Agent traces</div>
+    <Badge kind="ill" />
+  </div>
+  <div class="lab-body">
+    <div class="at-tabs" role="tablist" aria-label="Agent architecture">
+      {traces.map((t, i) => (
+        <button role="tab" type="button" id={`at-tab-${t.id}`} aria-controls={`at-panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{t.tab}</button>
+      ))}
+    </div>
+    {traces.map((t, i) => (
+      <div class="at-panel" role="tabpanel" id={`at-panel-${t.id}`} aria-labelledby={`at-tab-${t.id}`} hidden={i !== 0} data-steps={JSON.stringify(t.steps)}>
+        <ol class="at-nodes">
+          {t.nodes.map((n, k) => <li data-k={k} class={k === 0 ? 'on' : ''}><span>{n}</span></li>)}
+        </ol>
+        <p class="at-desc" aria-live="polite">{t.steps[0]}</p>
+        <div class="at-ctrl">
+          <button type="button" class="btn ghost" data-dir="-1">← prev</button>
+          <span class="label at-count">1 / {t.nodes.length}</span>
+          <button type="button" class="btn" data-dir="1">next →</button>
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="lab-foot">
+    <p class="whatis"><b>What this is:</b> a step-through of the architecture described in each project's write-up. <b>What it isn't:</b> a recording of either agent running — open the repos for the real code.</p>
+  </div>
+</div>
+
+<style>
+  .at-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+  .at-tabs button { border: 1px solid var(--border-strong); background: none; padding: 8px 14px; font: 12px var(--font-mono); color: var(--text-2); }
+  .at-tabs button[aria-selected='true'] { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
+  .at-nodes { list-style: none; display: flex; flex-wrap: wrap; gap: 0; align-items: center; }
+  .at-nodes li { display: flex; align-items: center; font: 12px var(--font-mono); color: var(--muted); }
+  .at-nodes li + li::before { content: ''; width: clamp(12px, 3vw, 36px); height: 1px; background: var(--border-strong); margin: 0 4px; transition: background var(--t-med); }
+  .at-nodes li span { border: 1px solid var(--border-strong); padding: 10px 12px; transition: all var(--t-med) var(--ease-out); }
+  .at-nodes li.done span { color: var(--text-2); border-color: color-mix(in srgb, var(--signal) 45%, var(--border)); }
+  .at-nodes li.done + li::before, .at-nodes li.on::before { background: var(--signal); }
+  .at-nodes li.on span { color: var(--on-signal); background: var(--signal); border-color: var(--signal); transform: translateY(-2px); box-shadow: 0 6px 24px color-mix(in srgb, var(--signal) 30%, transparent); }
+  .at-desc { margin: 24px 0 18px; min-height: 3.4em; font-size: 15px; line-height: 1.7; color: var(--ink); max-width: 72ch; }
+  .at-ctrl { display: flex; align-items: center; gap: 14px; }
+  .at-ctrl .btn { padding: 8px 14px; font-size: 11.5px; }
+  @media (max-width: 640px) { .at-nodes { gap: 6px; } .at-nodes li + li::before { display: none; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.agent-trace').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const select = (tab: HTMLButtonElement) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        root.querySelector<HTMLElement>(`#${t.getAttribute('aria-controls')}`)!.hidden = !on;
+      });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        const next = tabs[(i + d + tabs.length) % tabs.length];
+        select(next); next.focus();
+      });
+    });
+    root.querySelectorAll<HTMLElement>('[role=tabpanel]').forEach((panel) => {
+      const steps: string[] = JSON.parse(panel.dataset.steps!);
+      const nodes = [...panel.querySelectorAll('.at-nodes li')];
+      const desc = panel.querySelector('.at-desc')!;
+      const count = panel.querySelector('.at-count')!;
+      let k = 0;
+      const go = (n: number) => {
+        k = Math.max(0, Math.min(steps.length - 1, n));
+        nodes.forEach((el, i) => { el.classList.toggle('on', i === k); el.classList.toggle('done', i < k); });
+        desc.textContent = steps[k];
+        count.textContent = `${k + 1} / ${steps.length}`;
+      };
+      panel.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach((b) => b.addEventListener('click', () => go(k + Number(b.dataset.dir))));
+    });
+  });
+</script>

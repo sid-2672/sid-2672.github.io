@@ -1,0 +1,26 @@
+---
+import Mark from '../Mark.astro';
+import { person, links } from '../../data/site';
+---
+<section id="contact" class="cine foot" data-chapter="contact" aria-labelledby="contact-h">
+  <div class="foot-media">
+    <canvas class="field" data-field="flow" aria-hidden="true"></canvas>
+    <p class="foot-media-cap">real-time GLSL · rendered on your GPU</p>
+  </div>
+  <div class="foot-body">
+    <div>
+      <div class="foot-brand"><Mark size={18} /> <span>{person.handle}</span></div>
+      <h2 class="foot-h" id="contact-h">Let's build something<br />that stays up.</h2>
+      <p class="foot-p">Open to roles, collaborations and conversations about AI systems that actually work in production.</p>
+      <a class="foot-mail" href={`mailto:${person.email}`} data-scramble>{person.email}</a>
+      <ul class="foot-links">
+        <li><a href={person.resume} target="_blank" rel="noopener"><span data-scramble>Résumé</span> ↗</a></li>
+        {links.map((l) => <li><a href={l.url} target="_blank" rel="noopener"><span data-scramble>{l.name}</span> ↗</a></li>)}
+      </ul>
+    </div>
+    <div class="foot-legal">
+      <p>© 2026 {person.name} · {person.location}</p>
+      <p>Hero footage: “DiagonalCrosswalkYongeDundas” by Raysonho, CC0. YOLO11n © Ultralytics, AGPL-3.0. Built with free & open-source tools — <a href="https://github.com/sid-2672/sid-2672.github.io" target="_blank" rel="noopener">source</a>. Try ↑↑↓↓←→←→BA.</p>
+    </div>
+  </div>
+</section>

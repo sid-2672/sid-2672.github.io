@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.dev.vars
+.env
+__pycache__/
+*.pyc
+.venv/
+public/ort/
+api/src/index.generated.json

@@ -1,0 +1,41 @@
+---
+import { person } from '../../data/site';
+---
+<section id="boot" class="cine hero" data-chapter="boot" data-hero aria-labelledby="boot-h">
+  <video class="hero-video" poster="/hero/poster.jpg" data-hd="/hero/crossing.mp4" data-sd="/hero/crossing-sd.mp4" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <canvas class="hero-overlay" aria-hidden="true"></canvas>
+  <div class="dotgrid" aria-hidden="true"></div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="watermark" aria-hidden="true"><span data-watermark>PERCEPTION</span></div>
+
+  <aside class="hud" aria-label="Live detection readout">
+    <div class="hud-head"><span class="badge live">Live track</span><span class="hud-mode" data-hud="mode">playing</span></div>
+    <dl class="hud-grid">
+      <div><dt>people</dt><dd data-hud="people">—</dd></div>
+      <div><dt>tracked</dt><dd data-hud="tracks">—</dd></div>
+      <div><dt>in ↓</dt><dd data-hud="in">0</dd></div>
+      <div><dt>out ↑</dt><dd data-hud="out">0</dd></div>
+    </dl>
+    <p class="hud-time" data-hud="time">0.00s</p>
+    <div class="bootlog" id="bootlog" aria-hidden="true"><div><span class="ok">›</span> request received · {person.location}</div></div>
+    <p class="hud-src">YOLO11n + IoU tracker + line gate, run by this site's own pipeline over <a href="https://commons.wikimedia.org/wiki/File:DiagonalCrosswalkYongeDundas.webm" target="_blank" rel="noopener">CC0 footage</a> of Yonge–Dundas, Toronto. <span class="hud-hint">Move the mouse to scrub.</span></p>
+  </aside>
+
+  <div class="hero-content">
+    <div class="hero-spacer"></div>
+    <div class="hero-row">
+      <div class="hero-left">
+        <p class="hero-eyebrow reveal">AI Engineer · Octo Labs · Bengaluru</p>
+        <h1 class="hero-h1" id="boot-h">
+          <span data-scramble-in data-delay="200">{person.first}</span><br />
+          <span data-scramble-in data-delay="500">{person.last}</span>
+        </h1>
+        <p class="hero-desc reveal">I build production AI that doesn't break at 3am — retrieval that answers from evidence, vision that runs at the edge, agents that execute instead of guess.</p>
+      </div>
+      <p class="hero-h1 hero-right" aria-hidden="true">
+        <span data-scramble-in data-delay="700">Sees.</span><br />
+        <span data-scramble-in data-delay="1000">Ships.</span>
+      </p>
+    </div>
+  </div>
+</section>

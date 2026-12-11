@@ -1,0 +1,55 @@
+name: Build & deploy site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Set in repo Settings → Secrets and variables → Actions → Variables once the API is deployed
+      # (e.g. https://sid-portfolio-ask.<your-subdomain>.workers.dev). Empty = keyword mode only.
+      PUBLIC_RAG_API: ${{ vars.PUBLIC_RAG_API }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Vision unit tests
+        run: node tests/vision.unit.ts
+      - name: Retrieval quality gate (answerable must cite the right passage; unanswerable must be refused)
+        run: node tests/retrieval.eval.ts
+      - name: Backend tests (fake models)
+        run: node scripts/embed-kb.mjs --no-embed && node api/test/pipeline.test.ts
+      - name: No secrets in the static bundle
+        run: "! grep -rEI '(sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|CLOUDFLARE_API_TOKEN)' dist/"
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: dist
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

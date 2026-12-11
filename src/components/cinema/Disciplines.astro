@@ -1,0 +1,29 @@
+---
+const items = [
+  { n: '02', id: 'retrieve', t: 'Retrieve', d: 'Hybrid search, reranking and grounded answers — ask the index below; it cites or it refuses.' },
+  { n: '03', id: 'perceive', t: 'Perceive', d: 'Detection and tracking at the edge — run YOLO11n on your own camera, on your own device.' },
+  { n: '04', id: 'reason', t: 'Reason', d: 'Agents that execute code against data instead of predicting numbers.' },
+  { n: '05', id: 'speak', t: 'Speak', d: 'Streaming voice with real barge-in — feel the latency trade-offs yourself.' },
+];
+---
+<section id="labs" class="cine disciplines" data-chapter="labs" aria-labelledby="labs-h">
+  <canvas class="field" data-field="flow" aria-hidden="true"></canvas>
+  <div class="disc-inner">
+    <div class="disc-top">
+      <h2 class="disc-h reveal" id="labs-h">Four<br />disciplines.</h2>
+      <p class="disc-p reveal">Each one is running below — not a screenshot. Every demo is labelled for what it is: live, simulated, or illustrative.</p>
+    </div>
+    <div class="disc-spacer"></div>
+    <ol class="disc-grid">
+      {items.map((x, i) => (
+        <li class="reveal" style={`transition-delay:${0.3 + i * 0.1}s`}>
+          <a href={`#${x.id}`}>
+            <span class="disc-n">{x.n}</span>
+            <span class="disc-t" data-scramble>{x.t}</span>
+            <span class="disc-d">{x.d}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
